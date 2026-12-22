@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#d8f238" />
+  <meta name="author" content="DSH Bluebook Contributors" />
+  <meta name="description" content="用四行模拟数据核算广告转化成本，再在 Harness 里按广告系列复盘真实周报。" />
+  <title>广告周报复盘 · OCTER Ads｜DSH 实战蓝皮书</title>
+  <link rel="stylesheet" href="./assets/style.css" />
+  <link rel="canonical" href="https://lishengbo1989-tech.github.io/harness-bluebook/eco-16.html" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "广告周报复盘 · OCTER Ads｜DSH 实战蓝皮书",
+  "description": "用四行模拟数据核算广告转化成本，再在 Harness 里按广告系列复盘真实周报。",
+  "url": "https://lishengbo1989-tech.github.io/harness-bluebook/eco-16.html",
+  "inLanguage": "zh-CN",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "DSH 实战蓝皮书",
+    "url": "https://lishengbo1989-tech.github.io/harness-bluebook/"
+  }
+}
+  </script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html"><span class="brand-mark">◢◤</span>DSH 蓝皮书<small>· DEEPSEEK HARNESS</small></a>
+      <button class="nav-toggle" aria-expanded="false" aria-label="菜单">☰</button>
+      <nav class="nav">
+        <a href="./index.html">首页</a>
+        <a href="./bluebook.html">开始阅读</a>
+        <a href="./cases.html" class="active">案例集</a>
+        <a href="./help.html">帮你解决</a>
+        <a href="./reading-guide.html">阅读指南</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="doc-layout">
+    <aside class="doc-side">
+      <div class="side-group">
+        <div class="side-title">导航</div>
+        <ul>
+          <li><a href="./index.html">首页</a></li>
+          <li><a href="./bluebook.html">开始阅读</a></li>
+          <li><a href="./cases.html" class="active">案例集</a></li>
+          <li><a href="./help.html">帮你解决</a></li>
+          <li><a href="./reading-guide.html">阅读指南</a></li>
+        </ul>
+      </div>
+      <div class="side-group">
+        <div class="side-title">本页目录</div>
+        <ul>
+          <li><a href="#scenario">场景与目标</a></li>
+          <li><a href="#capabilities">用到的能力</a></li>
+          <li><a href="#how">怎么做到的</a></li>
+          <li><a href="#outcome">实际效果</a></li>
+          <li><a href="#source">出处与上手</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="doc-main" id="main-content">
+      <p class="breadcrumb"><a href="./cases.html">案例集</a> → 生态案例 · 广告周报复盘</p>
+      <p class="section-kicker">ECOSYSTEM CASE · ANALYTICS</p>
+      <h1>广告周报复盘 · OCTER Ads</h1>
+      <div class="case-tags"><span>ADS</span><span>REPORTING</span><span>MCP</span></div>
+      <p class="doc-lead">广告费涨了 20%，转化却少了 20%。你会先查哪一组？</p>
+
+      <h2 id="scenario"><span class="hash">#</span>场景与目标</h2>
+      <p>把以下模拟数据复制到 Harness，找出转化变贵的广告系列。练习无需插件和广告账号。</p>
+
+      <h2 id="capabilities"><span class="hash">#</span>用到的能力</h2>
+      <ul>
+        <li>在会话中按周汇总数据，核对每次转化成本的计算方法。</li>
+        <li>换用真实数据时，第三方插件 OCTER Ads 通过 MCP 查询已授权的账号，在侧栏展示每日趋势和广告系列明细。</li>
+      </ul>
+
+      <h2 id="how"><span class="hash">#</span>怎么做到的</h2>
+      <pre class="codeblock"><code>只分析以下数据，不调用外部工具。
+广告系列,周期,花费USD,点击,转化
+购物广告,上周,600,600,60
+购物广告,本周,800,640,40
+品牌搜索,上周,400,500,40
+品牌搜索,本周,400,500,40
+
+按系列和周期计算每次转化成本，账户层先求和再相除。
+哪个系列造成总花费增加？哪些原因还缺数据验证？</code></pre>
+
+      <h2 id="outcome"><span class="hash">#</span>实际效果</h2>
+      <p>模拟数据中，购物广告多花了 200 美元，少了 20 次转化。品牌搜索没有变化。账户每次转化成本从 1,000 ÷ 100 = 10 美元涨到 1,200 ÷ 80 = 15 美元。这只能定位变化，不能证明原因。</p>
+      <p><strong>验算</strong>　把最后一行的转化改成 10，账户成本应为 1,200 ÷ 50 = 24 美元。如果得到 30，检查是否误用了两个系列成本的算术平均。</p>
+
+      <h2 id="source"><span class="hash">#</span>出处与上手</h2>
+      <p>在 Web 配置中安装 <a href="https://github.com/octer-ai/octer-ads-dsh" target="_blank" rel="noopener">octer-ai/octer-ads-dsh</a>，再重启 Web 服务。</p>
+      <pre class="codeblock"><code>dsh plugin --profile web add octer-ads-dsh</code></pre>
+      <p>从侧栏连接 OCTER，在浏览器授权并绑定广告账号，确认权限为只读。返回看板选择同一账号和两个完整周，核对币种、时区及转化定义。不要把登录凭据粘贴到对话里。</p>
+
+      <div class="note warn">
+        <div class="note-title">安全提示</div>
+        安装插件会在你的机器上以你的权限运行第三方代码,可能读取文件、使用凭证、访问网络。工具审批不会对插件代码做沙箱隔离;收录列表不等于安全审查,安装前请审阅源码,陌生插件请在无密钥的环境试用。
+      </div>
+
+      <nav class="chapter-nav">
+        <a class="cn-prev" href="./eco-08.html">← 其他生态案例 Excel 对话式办公</a>
+        <a class="cn-next" href="./eco-10.html">其他生态案例 数据库与数据工具 →</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <span class="f-brand"><span class="brand-mark">◢◤</span>DSH 实战蓝皮书</span>
+        <p>社区维护的 DeepSeek Harness 中文实践指南,内容基于官方文档与社区实践整理,欢迎参与共建。</p>
+        <p class="edit-link">在 GitHub 上<a href="https://github.com/deepseek-ai/DeepSeek-Harness" target="_blank" rel="noopener">改进此页</a></p>
+      </div>
+      <div class="footer-links">
+        <a href="./reading-guide.html">阅读指南</a>
+        <a href="./bluebook.html">开始阅读</a>
+        <a href="./cases.html">案例集</a>
+        <a href="./help.html">帮你解决</a>
+        <a href="https://github.com/deepseek-ai/DeepSeek-Harness" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/deepseek-ai/deepseek-harness/discussions" target="_blank" rel="noopener">Discussions</a>
+        <a href="https://discord.gg/Ycq5dCaS4" target="_blank" rel="noopener">Discord</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/main.js"></script>
+</body>
+</html>
